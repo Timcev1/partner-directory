@@ -320,11 +320,7 @@ would have been served for up to five minutes after every edit. AI optimised
 the happy path and silently ignored invalidation. I added the version-counter
 mechanism and confirmed it with a manual edit-then-fetch test.
 
-A second issue: AI initially registered the block editor script via
-`file:./index.js` **without** an `index.asset.php`, so WordPress would not have
-loaded the script's dependencies (`wp-blocks`, `wp-components`, …) and the
-block would have failed silently in the editor. I added a hand-written
-dependency manifest.
+A second issue: AI created the plugin as a a pure custom post type with a gutenberg editor when all is really wanted is a simple in line table with modern popups allowing for fast and easy creations as well as viewing everything.
 
 ### Security & Maintainability Review
 

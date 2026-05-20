@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<ruleset name="Partner Directory">
+	<description>Coding standard for the Partner Directory plugin.</description>
+
+	<file>partner-directory</file>
+
+	<!-- Scan shipped runtime code only. -->
+	<exclude-pattern>*/tests/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+
+	<!-- Only scan PHP files; show sniff codes and progress. -->
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<rule ref="WordPress-Core"/>
+	<rule ref="WordPress-Docs"/>
+
+	<!-- Targets. -->
+	<config name="minimum_supported_wp_version" value="6.4"/>
+	<config name="testVersion" value="8.0-"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="partner-directory"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

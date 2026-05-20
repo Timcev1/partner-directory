@@ -1,0 +1,16 @@
+# DDEV-managed WordPress core (downloaded on first `ddev start`).
+/wp/
+
+# Dependencies.
+/vendor/
+node_modules/
+
+# Local environment & build noise.
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Take-home brief — kept out of the public submission repo.
+/instructions.md

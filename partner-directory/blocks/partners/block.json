@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "partner-directory/partners",
+	"version": "1.1.0",
+	"title": "Partner Directory",
+	"category": "widgets",
+	"icon": "groups",
+	"description": "Display a grid of partner organizations with logo, name and website link.",
+	"keywords": [ "partner", "directory", "organization", "logo" ],
+	"textdomain": "partner-directory",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ]
+	},
+	"attributes": {
+		"category": {
+			"type": "string",
+			"default": ""
+		},
+		"columns": {
+			"type": "number",
+			"default": 3
+		},
+		"showFilter": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

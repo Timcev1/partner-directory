@@ -1,0 +1,35 @@
+name: partner-directory
+type: wordpress
+docroot: wp
+php_version: "8.2"
+webserver_type: nginx-fpm
+database:
+  type: mariadb
+  version: "10.11"
+
+# DDEV-managed WordPress lives in ./wp (gitignored). The plugin under version
+# control is ./partner-directory; the hooks below download core, install it,
+# and symlink the plugin into wp-content/plugins so a clean clone is runnable
+# with a single `ddev start`.
+hooks:
+  post-start:
+    - exec: |
+        if [ ! -f wp/wp-load.php ]; then
+          wp core download --path=wp --force
+        fi
+    - exec: |
+        if [ ! -f wp/wp-config.php ]; then
+          wp config create --path=wp --dbname=db --dbuser=db --dbpass=db --dbhost=db --skip-check
+        fi
+    - exec: |
+        if ! wp core is-installed --path=wp 2>/dev/null; then
+          wp core install --path=wp \
+            --url="$DDEV_PRIMARY_URL" \
+            --title="Partner Directory (Dev)" \
+            --admin_user=admin \
+            --admin_password=admin \
+            --admin_email=admin@example.com \
+            --skip-email
+        fi
+    - exec: ln -sfn /var/www/html/partner-directory /var/www/html/wp/wp-content/plugins/partner-directory
+    - exec: wp plugin activate partner-directory --path=wp

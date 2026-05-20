@@ -1,0 +1,117 @@
+/**
+ * Front-end (and editor) styles for the Partner Directory block.
+ *
+ * Loaded via the `style` handle in block.json, so it applies in both the
+ * editor preview and the published page.
+ */
+
+.partner-directory {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: grid;
+	gap: 1.5rem;
+	grid-template-columns: repeat(3, 1fr);
+}
+
+.partner-directory--cols-1 { grid-template-columns: repeat(1, 1fr); }
+.partner-directory--cols-2 { grid-template-columns: repeat(2, 1fr); }
+.partner-directory--cols-3 { grid-template-columns: repeat(3, 1fr); }
+.partner-directory--cols-4 { grid-template-columns: repeat(4, 1fr); }
+.partner-directory--cols-5 { grid-template-columns: repeat(5, 1fr); }
+.partner-directory--cols-6 { grid-template-columns: repeat(6, 1fr); }
+
+@media (max-width: 782px) {
+	.partner-directory {
+		grid-template-columns: repeat(2, 1fr) !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.partner-directory {
+		grid-template-columns: repeat(1, 1fr) !important;
+	}
+}
+
+.partner-card {
+	margin: 0;
+	border: 1px solid rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	background: #fff;
+	transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.partner-card__link,
+.partner-card__link--static {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 1.5rem 1rem;
+	text-decoration: none;
+	color: inherit;
+	height: 100%;
+	box-sizing: border-box;
+}
+
+.partner-card:hover {
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+	transform: translateY(-2px);
+}
+
+.partner-card__logo {
+	max-width: 100%;
+	height: auto;
+	max-height: 96px;
+	object-fit: contain;
+}
+
+.partner-card__logo--placeholder {
+	display: block;
+	width: 96px;
+	height: 96px;
+	border-radius: 6px;
+	background: rgba(0, 0, 0, 0.06);
+}
+
+.partner-card__name {
+	font-weight: 600;
+	text-align: center;
+}
+
+.partner-directory__empty {
+	font-style: italic;
+	opacity: 0.7;
+}
+
+/* Visitor-facing category filter bar. */
+.partner-filter {
+	list-style: none;
+	margin: 0 0 1.5rem;
+	padding: 0;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+}
+
+.partner-filter__link {
+	display: inline-block;
+	padding: 0.35rem 0.9rem;
+	border: 1px solid rgba(0, 0, 0, 0.15);
+	border-radius: 999px;
+	text-decoration: none;
+	color: inherit;
+	font-size: 0.9em;
+	line-height: 1.4;
+}
+
+.partner-filter__link:hover,
+.partner-filter__link:focus {
+	border-color: currentColor;
+}
+
+.partner-filter__link.is-active {
+	background: #1e1e1e;
+	border-color: #1e1e1e;
+	color: #fff;
+}
